@@ -7,32 +7,31 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:linear-gradient(#0b2a6b,#7b2ff7,#ff5c8a);color:white;text-align:center;overflow-x:hidden}
-#fireworks{position:fixed;inset:0;pointer-events:none;z-index:1}
 section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;position:relative;z-index:2}
 h1{font-size:42px;margin:12px}.name{font-size:56px;color:#ffe29a;font-style:italic;font-weight:bold}
 p{font-size:19px;line-height:1.7;max-width:650px}
-button{background:#ffe29a;color:#222;border:0;padding:16px 30px;border-radius:40px;font-size:18px;font-weight:bold;cursor:pointer;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.08)}}
+button{background:#ffe29a;color:#222;border:0;padding:16px 30px;border-radius:40px;font-size:18px;font-weight:bold;cursor:pointer}
 .card{background:rgba(255,255,255,.16);padding:28px;border-radius:22px}
 .gold{color:#ffe29a;font-style:italic;font-size:34px}
 .photos{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 .photos img{width:250px;height:320px;object-fit:cover;border-radius:20px;border:4px solid white}
-.heart{font-size:80px;animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.25)}}
-.love{font-size:48px;font-weight:bold;color:#ffe29a}.hidden{display:none}
-.float{position:fixed;bottom:-60px;z-index:3;pointer-events:none;animation:rise linear forwards}
-@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-.kiss{position:fixed;z-index:5;pointer-events:none;animation:kissFly 2.2s ease-out forwards}
-@keyframes kissFly{to{transform:translateY(-320px) scale(1.8) rotate(20deg);opacity:0}}
+.heart{font-size:80px}.love{font-size:48px;font-weight:bold;color:#ffe29a}.hidden{display:none}
+.float{position:fixed;bottom:-60px;z-index:50;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh);opacity:0}}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;z-index:60;pointer-events:none}
+.kiss{position:fixed;z-index:70;pointer-events:none;animation:kissFly 2.2s forwards}
+@keyframes kissFly{to{transform:translateY(-320px) scale(1.8);opacity:0}}
 #count{font-size:28px;color:#ffe29a;font-weight:bold}
 .gifts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 .gift{background:rgba(255,255,255,.18);padding:28px;border-radius:20px;width:220px;cursor:pointer;font-size:20px}
-.gift span{display:none;margin-top:14px;color:#ffe29a;font-weight:bold}
-.gift.open span{display:block}
+.gift span{display:none;margin-top:14px;color:#ffe29a;font-weight:bold}.gift.open span{display:block}
+#player{position:fixed;right:12px;bottom:12px;z-index:80;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
-<canvas id="fireworks"></canvas>
-<iframe id="song" width="0" height="0" allow="autoplay" style="display:none"></iframe>
+<div id="player" class="hidden">
+<iframe id="song" width="220" height="124" allow="autoplay; encrypted-media" allowfullscreen style="border:0"></iframe>
+</div>
 
 <section id="start">
 <p>FROM AARYA 😘</p><div class="heart">❤️</div>
@@ -81,13 +80,53 @@ Tu hasat raha, hech maza saglyat motha wish ahe.</p>
 
 <script>
 let kisses=0;
-function openSurprise(){document.getElementById('start').style.display='none';document.getElementById('surprise').classList.remove('hidden');document.getElementById('song').play().catch(()=>{});window.scrollTo(0,0);startFireworks();startFloating();}
-function startFloating(){const items=['😘','❤️','💋','💖','😍','🥰'];setInterval(()=>{let e=document.createElement('div');e.className='float';e.textContent=items[Math.floor(Math.random()*items.length)];e.style.left=Math.random()*95+'vw';e.style.fontSize=(24+Math.random()*34)+'px';e.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),10000);},450);}
-function sendKiss(){kisses++;document.getElementById('count').textContent='Kisses: '+kisses+' 😘';for(let i=0;i<25;i++){let e=document.createElement('div');e.className='kiss';e.textContent='😘';e.style.left=(35+Math.random()*30)+'vw';e.style.top='65vh';e.style.fontSize=(28+Math.random()*40)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),2300);}}
-const c=document.getElementById('fireworks'),x=c.getContext('2d');
-function resize(){c.width=innerWidth;c.height=innerHeight}resize();addEventListener('resize',resize);
-let parts=[];function boom(){let cx=Math.random()*c.width,cy=Math.random()*c.height*0.6;let colors=['#ffe29a','#ff5c8a','#ffffff','#7afcff','#b28dff'];for(let i=0;i<70;i++){let a=Math.random()*Math.PI*2,s=Math.random()*5+1;parts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70,color:colors[Math.floor(Math.random()*colors.length)]});}}
-function startFireworks(){boom();setInterval(boom,900);(function draw(){x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.04;p.life--;x.globalAlpha=p.life/70;x.fillStyle=p.color;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill();});requestAnimationFrame(draw);})();}
+function openSurprise(){
+document.getElementById('start').style.display='none';
+document.getElementById('surprise').classList.remove('hidden');
+document.getElementById('player').classList.remove('hidden');
+document.getElementById('song').src='https://www.youtube.com/embed/n90OVV69e9A?autoplay=1&loop=1&playlist=n90OVV69e9A';
+window.scrollTo(0,0);
+startFloating();
+boom();setInterval(boom,1100);
+}
+function startFloating(){
+const items=['😘','❤️','💋','💖','😍','🥰'];
+setInterval(function(){
+let e=document.createElement('div');e.className='float';
+e.textContent=items[Math.floor(Math.random()*items.length)];
+e.style.left=Math.random()*95+'vw';
+e.style.fontSize=(24+Math.random()*34)+'px';
+e.style.animationDuration=(5+Math.random()*5)+'s';
+document.body.appendChild(e);setTimeout(function(){e.remove()},10000);
+},450);
+}
+function boom(){
+let cx=Math.random()*window.innerWidth;
+let cy=Math.random()*window.innerHeight*0.55+40;
+let colors=['#ffe29a','#ff5c8a','#ffffff','#7afcff','#b28dff','#ffd700'];
+for(let i=0;i<45;i++){
+let s=document.createElement('div');s.className='spark';
+s.style.background=colors[Math.floor(Math.random()*colors.length)];
+s.style.left=cx+'px';s.style.top=cy+'px';
+document.body.appendChild(s);
+let a=Math.random()*Math.PI*2,d=70+Math.random()*150;
+s.animate([
+{transform:'translate(0,0)',opacity:1},
+{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d+70)+'px)',opacity:0}
+],{duration:1100+Math.random()*500,easing:'ease-out'});
+setTimeout(function(){s.remove()},1700);
+}
+}
+function sendKiss(){
+kisses++;document.getElementById('count').textContent='Kisses: '+kisses+' 😘';
+for(let i=0;i<25;i++){
+let e=document.createElement('div');e.className='kiss';e.textContent='😘';
+e.style.left=(35+Math.random()*30)+'vw';e.style.top='65vh';
+e.style.fontSize=(28+Math.random()*40)+'px';
+document.body.appendChild(e);setTimeout(function(){e.remove()},2300);
+}
+boom();
+}
 </script>
 </body>
 </html>
