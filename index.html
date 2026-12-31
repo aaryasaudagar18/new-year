@@ -43,7 +43,7 @@ button{background:#ffe29a;color:#222;border:0;padding:16px 30px;border-radius:40
 <div id="surprise" class="hidden">
 <section><h1>Happy New Year, Sumit 😘</h1>
 <p>I wanted to be the first to wish you this year,<br>because my 2027 starts with you.</p>
-<p style="font-size:50px">😘 ❤️ 😘</p></section>
+<p style="font-size:50px">😘 ❤️ 😘</p><br><div id="countdown" style="font-size:30px;color:#ffe29a;font-weight:bold"></div></section>
 
 <section><h1>A note for you 💌</h1><div class="card">
 <p>Sumit, thank you for making 2026 so happy.<br>Loving you is my favourite thing in the world. 😘<br><br>
@@ -67,7 +67,7 @@ Tu hasat raha, hech maza saglyat motha wish ahe.</p>
 <button onclick="sendKiss()">Send Me A Kiss 😘</button><br><br>
 <div id="count">Kisses: 0 😘</div></section>
 
-<section><h1>My wishes for you in 2027 🎆</h1>
+<section><h1>Ek karan sangte ❤️</h1><p>Button dab, dar veli navin karan yeil 😘</p><br><button onclick="reason()">I Love You Karan... ❤️</button><br><br><p id="reasonText" style="color:#ffe29a;font-size:24px;font-weight:bold"></p><br><br><button onclick="hug()">Send Me A Hug 🤗</button><br><br><p id="hugText" style="font-size:26px"></p></section><section><h1>My wishes for you in 2027 🎆</h1>
 <p>🌟 Beautiful Beginning<br><br>🏆 Khup Success Milu De<br><br>💪 Kayam Nirogi Raha<br><br>😊 Kayam Happy Raha<br><br>😘 Kayam Majhya Sobat Raha</p></section>
 
 <section><p>Every wish, every promise, every dream, every moment...</p>
@@ -87,7 +87,7 @@ document.getElementById('player').classList.remove('hidden');
 document.getElementById('song').src='https://www.youtube.com/embed/n90OVV69e9A?autoplay=1&loop=1&playlist=n90OVV69e9A';
 window.scrollTo(0,0);
 startFloating();
-boom();setInterval(boom,1100);
+boom();setInterval(boom,1100);setInterval(function(){let d=new Date('2027-01-01T00:00:00')-new Date();let e=document.getElementById('countdown');if(d<=0){e.textContent='🎆 Happy New Year Sumit! 🎆';boom();}else{let h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);e.textContent='2027 yeyla: '+h+' taas '+m+' minute '+s+' second ⏰';}},1000);
 }
 function startFloating(){
 const items=['😘','❤️','💋','💖','😍','🥰'];
@@ -117,7 +117,7 @@ s.animate([
 setTimeout(function(){s.remove()},1700);
 }
 }
-function sendKiss(){
+function reason(){let r=['Tu hasla ki maza divas chan hoto 😘','Tu sobat asla ki sagla sopa vatta ❤️','Tu maza favourite manus ahes 😍','Tuzha awaj aikla ki man shant hota 🥰','Tu ahes mhanun mi happy ahe 💖'];document.getElementById('reasonText').textContent=r[Math.floor(Math.random()*r.length)];} function hug(){document.getElementById('hugText').textContent='🤗🤗🤗 Motha hug tula, Sumit! 😘';boom();} function sendKiss(){
 kisses++;document.getElementById('count').textContent='Kisses: '+kisses+' 😘';
 for(let i=0;i<25;i++){
 let e=document.createElement('div');e.className='kiss';e.textContent='😘';
